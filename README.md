@@ -150,6 +150,9 @@ ABC College wants to:
       +---------------+     +---------------+
 ```
 
+<img width="1187" height="932" alt="image" src="https://github.com/user-attachments/assets/744dc48f-193f-4d69-9842-8b36ce94f2eb" />
+
+
 ### How It Works
 
 1. The student opens the registration website in a web browser.
