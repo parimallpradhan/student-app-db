@@ -1,4 +1,3 @@
-
 <?php
 
 require __DIR__ . '/vendor/autoload.php';
@@ -102,8 +101,32 @@ try {
 
     http_response_code(500);
 
+    if (isset($_GET['format']) && $_GET['format'] === 'json') {
+
+        header('Content-Type: application/json');
+
+        echo json_encode([
+            'error' => 'Unable to retrieve student records.'
+        ]);
+
+        exit;
+    }
+
     exit('Unable to retrieve student records. Please check server logs.');
 
+}
+
+// Return JSON when the Admin Dashboard requests student records.
+// The normal page request continues to render the HTML table below.
+if (isset($_GET['format']) && $_GET['format'] === 'json') {
+    header('Content-Type: application/json; charset=utf-8');
+
+    echo json_encode(
+        ['items' => $students],
+        JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE
+    );
+
+    exit;
 }
 
 ?>
@@ -467,4 +490,3 @@ try {
 </body>
 
 </html>
-
